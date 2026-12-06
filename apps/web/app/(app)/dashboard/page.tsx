@@ -1,6 +1,8 @@
 import { NOTE_TYPE_LABELS } from "@bk/schemas";
 import type { Metadata } from "next";
+import { Church } from "lucide-react";
 import Link from "next/link";
+import { NewNoteButton } from "@/components/notes/NewNoteButton";
 import { QuickNoteButton } from "@/components/study/QuickNoteButton";
 import { BookIcon, ChevronRightIcon, FolderIcon, NoteIcon, QuestionIcon, SearchIcon } from "@/components/icons";
 import { resumePath } from "@/lib/bible";
@@ -8,7 +10,7 @@ import { getBooks, getReadingPlan, getReadingPosition, getTranslations, pickTran
 import { listQuestions } from "@/lib/collections/data";
 import { countNotes, getLastSermon, listApplications, listNotes, recentDrafts } from "@/lib/notes/data";
 import { PlanToday } from "@/components/reading/PlanToday";
-import { isSermonTime } from "@/lib/notes/preekmodus";
+import { isSermonTime, localDate } from "@/lib/notes/preekmodus";
 import { createClient } from "@/lib/supabase/server";
 import { Drafts } from "./Drafts";
 import { Welcome } from "./Welcome";
@@ -73,7 +75,14 @@ export default async function DashboardPage() {
           <h1>{greeting(now)}</h1>
         </div>
         <div className="dash-hero-actions">
-          {sermonTime && <QuickNoteButton {...quick} sermonFirst className="button" />}
+          {/* straight into the sermon editor, the same as "Nieuwe notitie" → "Begin met Preek", dated today */}
+          {sermonTime && (
+            <NewNoteButton
+              label="Ik zit in een preek"
+              icon={<Church size={18} aria-hidden="true" />}
+              input={{ template: "ingebouwd:preek", eventDate: localDate(now) }}
+            />
+          )}
           <QuickNoteButton {...quick} />
           <Link className="button" href="/notes/new">
             <NoteIcon size={18} />
