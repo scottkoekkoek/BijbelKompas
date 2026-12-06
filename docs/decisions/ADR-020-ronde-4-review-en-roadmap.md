@@ -71,7 +71,9 @@ alleen het totaal van de pilot. De stopgrens blijft 90% van de limiet.
   van het type Preek, met de datum van vandaag (Nederlandse tijd). De gemeente komt van de vorige preek;
   spreker en serie niet, want die wisselen. De dienst volgt het uur: ochtend, middag of avond.
 - **Op Home.** Op zondag van 09:00 tot 12:00 en van 15:00 tot 20:00 staat de knop "Ik zit in een preek"
-  vooraan. De preekmodus staat dan meteen aan.
+  vooraan. Die knop maakt meteen een notitie met het sjabloon Preek (met de datum van vandaag) en opent
+  de editor; dezelfde plek als "Nieuwe notitie" → "Begin met Preek". (Eerder opende hij de snelle
+  aantekening met preekmodus aan; aangepast op verzoek van de eigenaar, december 2026.)
 - **Verwijzingen herkennen.** `findReferences` herkent "boek hoofdstuk:vers" in lopende tekst. Een vers
   is verplicht, zodat "om 10:30" of "Johannes 3" als gewone tekst nooit een koppeling wordt.
   - Korte woorden als "de" en "op" worden nooit als boeknaam gelezen.

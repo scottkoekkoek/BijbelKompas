@@ -55,3 +55,22 @@ test("the editor offers to link a reference typed in a paragraph", async ({ page
   await expect(offer).toHaveCount(0);
   await expect(page.locator(".save-state")).toHaveText("Opgeslagen", { timeout: 20_000 });
 });
+
+// The button only shows on Sunday during service times (server clock), so outside those hours this is skipped.
+test("on Sunday, 'Ik zit in een preek' on Home opens the sermon editor of today", async ({ page }) => {
+  await login(page, "/dashboard");
+  const sermon = page.getByRole("button", { name: "Ik zit in een preek" });
+  test.skip((await sermon.count()) === 0, "geen preektijd (zondag 09-12 of 15-20 uur)");
+  await sermon.click();
+  await expect(page).toHaveURL(/\/notes\/[0-9a-f-]{36}$/);
+  await expect(page.getByRole("dialog")).toHaveCount(0); // no quick-note sheet
+  const id = page.url().split("/").pop()!;
+  const note = await (await page.request.get(`/api/v1/notes/${id}`)).json();
+  expect(note).toMatchObject({ noteType: "preek", eventDate: today() });
+  // the same headings as "Nieuwe notitie" → "Begin met Preek"
+  const headings = (note.document.content as { type: string; content?: { text?: string }[] }[])
+    .filter((n) => n.type === "heading")
+    .map((n) => n.content?.[0]?.text);
+  expect(headings).toEqual(expect.arrayContaining(["Hoofdgedachte", "Punten"]));
+  await expect(page.locator(".note-body[contenteditable='true']")).toBeVisible();
+});

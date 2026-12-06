@@ -1,10 +1,21 @@
 "use client";
 import type { CreateNoteInput } from "@bk/schemas";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 /** Creates a note (optionally with a Bible reference) and opens it. */
-export function NewNoteButton({ input, label = "Nieuwe notitie", className = "button" }: { input?: CreateNoteInput; label?: string; className?: string }) {
+export function NewNoteButton({
+  input,
+  label = "Nieuwe notitie",
+  className = "button",
+  icon,
+}: {
+  input?: CreateNoteInput;
+  label?: string;
+  className?: string;
+  /** shown before the label, e.g. the church on Home's sermon button */
+  icon?: ReactNode;
+}) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -30,6 +41,7 @@ export function NewNoteButton({ input, label = "Nieuwe notitie", className = "bu
   return (
     <>
       <button type="button" className={className} onClick={create} disabled={busy}>
+        {icon}
         {busy ? "Bezig…" : label}
       </button>
       {error && (
